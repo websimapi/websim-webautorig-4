@@ -22,19 +22,7 @@ body {
 }
 
 header {
-    text-align: center;
-    padding: 1rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-header h1 {
-    margin: 0;
-    color: var(--primary-color);
-}
-
-header p {
-    margin: 0.25rem 0 0;
-    opacity: 0.7;
+    display: none; /* Hide header completely */
 }
 
 main {
@@ -298,52 +286,47 @@ button.primary-btn:hover:not(:disabled) {
 /* Mobile responsiveness */
 @media (max-width: 768px) {
     body {
-        /* Allow scrolling on mobile */
-        height: auto;
-        min-height: 100vh;
-        overflow-y: auto;
-    }
-
-    header {
-        padding: 0.75rem;
+        height: 100svh; /* Use small viewport height and prevent scrolling */
+        overflow: hidden;
     }
 
     main {
-        overflow: visible;
+        overflow: hidden;
     }
-    
-    .view, #editor-view {
-        /* Ensure views don't try to be 100% of a fixed vh, which causes issues on mobile */
-        height: auto;
-        min-height: calc(100svh - 60px); /* Approx header height, using svh for better mobile support */
+
+    .view,
+    #editor-view,
+    #preview-view {
+        flex-direction: column;
+        height: 100%;
     }
 
     .panel {
-        padding: 1.5rem 1rem;
+        padding: 1rem;
         max-width: 100%;
         border-radius: 0;
         border-left: none;
         border-right: none;
         box-shadow: none;
+        background-color: var(--panel-bg);
     }
 
-    #upload-view .panel,
-    #preview-view .panel {
+    #upload-view {
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    #upload-view .panel {
         border: none;
-        background-color: transparent;
-        box-shadow: none;
+        background: transparent;
     }
     
     /* Editor View on Mobile */
-    #editor-view {
-        flex-direction: column;
-    }
-
     #viewer-container {
-        /* Use a portion of the screen height */
-        height: 50vh;
-        max-height: 400px;
-        flex-shrink: 0;
+        flex-grow: 1;
+        flex-basis: 0;
+        min-height: 200px;
     }
 
     #editor-panel {
@@ -352,18 +335,20 @@ button.primary-btn:hover:not(:disabled) {
         border-left: none;
         border-top: 1px solid var(--border-color);
         border-radius: 0;
-        flex-grow: 1; /* Allow panel to fill remaining space */
+        flex-shrink: 0;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    #editor-panel h2, #editor-panel p {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
     }
 
     /* Preview View on Mobile */
-    #preview-view {
-        flex-direction: column;
-    }
-
     #preview-viewer-container {
-        height: 50vh;
-        max-height: 450px;
-        flex-shrink: 0;
+        flex-grow: 1;
+        flex-basis: 0;
+        min-height: 200px;
     }
 
     #preview-panel {
@@ -372,22 +357,23 @@ button.primary-btn:hover:not(:disabled) {
         border-left: none;
         border-top: 1px solid var(--border-color);
         border-radius: 0;
-        flex-grow: 1;
-        padding: 1.5rem;
+        flex-shrink: 0;
+        padding: 1rem;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
     }
 
     #marker-list {
-        max-height: none; /* Allow flexbox to handle height */
-        flex-grow: 1;
+        max-height: 15vh; /* Limit list height to ensure buttons are visible */
+        flex-grow: 0;
     }
 
     #marker-list li {
-        padding: 1rem; /* Increase tap target size */
+        padding: 0.75rem; /* Reduce padding slightly */
     }
     
     .button-group {
-        flex-direction: column; /* Stack buttons vertically */
-        gap: 0.75rem;
+        flex-direction: row; /* Keep buttons side by side */
+        gap: 0.5rem;
     }
 
     #preview-view .panel {
@@ -395,9 +381,5 @@ button.primary-btn:hover:not(:disabled) {
         flex-direction: column;
         justify-content: flex-start;
         text-align: left;
-    }
-
-    .toggle-switch {
-        padding: 0.5rem 0; /* Extra vertical space for easier tapping */
     }
 }
