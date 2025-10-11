@@ -60,8 +60,14 @@ class App {
 
         document.getElementById('start-over-btn').addEventListener('click', this.resetApp.bind(this));
         document.getElementById('export-btn').addEventListener('click', this.exportRiggedModel.bind(this));
-        document.getElementById('skeleton-toggle').addEventListener('change', (e) => this.previewViewer?.toggleSkeleton(e.target.checked));
+        document.getElementById('skeleton-toggle').addEventListener('change', (e) => this.toggleSkeletonVisibility(e.target.checked));
         document.getElementById('animation-select').addEventListener('change', (e) => this.previewViewer?.playAnimation(e.target.value));
+
+        // New mobile preview listeners
+        document.getElementById('mobile-start-over-btn').addEventListener('click', this.resetApp.bind(this));
+        document.getElementById('mobile-export-btn').addEventListener('click', this.exportRiggedModel.bind(this));
+        document.getElementById('mobile-skeleton-toggle-btn').addEventListener('click', this.toggleSkeletonButton.bind(this));
+        document.getElementById('mobile-animation-select').addEventListener('change', (e) => this.previewViewer?.playAnimation(e.target.value));
 
         const uploadBox = document.querySelector('.upload-box');
         uploadBox.addEventListener('dragover', (e) => {
@@ -138,6 +144,23 @@ class App {
         }
     }
 
+    toggleSkeletonVisibility(visible) {
+        this.previewViewer?.toggleSkeleton(visible);
+        const mobileBtn = document.getElementById('mobile-skeleton-toggle-btn');
+        if(visible) {
+            mobileBtn.classList.add('active');
+        } else {
+            mobileBtn.classList.remove('active');
+        }
+        document.getElementById('skeleton-toggle').checked = visible;
+    }
+
+    toggleSkeletonButton() {
+        const mobileBtn = document.getElementById('mobile-skeleton-toggle-btn');
+        const isVisible = !mobileBtn.classList.contains('active');
+        this.toggleSkeletonVisibility(isVisible);
+    }
+
     async handleModelUpload(event) {
         const file = event.target.files[0];
         if (!file) return;
@@ -206,6 +229,7 @@ class App {
                 this.setupPreview();
                 this.switchView('preview');
                 document.getElementById('export-btn').disabled = false;
+                document.getElementById('mobile-export-btn').disabled = false;
             }, 500);
 
         } catch (error) {
@@ -225,23 +249,34 @@ class App {
         this.previewViewer.setModel(this.riggedModel, this.animations);
         this.previewViewer.resetControls();
 
-        // Populate animation dropdown
+        // Populate animation dropdowns
         const animSelect = document.getElementById('animation-select');
+        const mobileAnimSelect = document.getElementById('mobile-animation-select');
         const animControls = document.getElementById('animation-controls');
+        
         animSelect.innerHTML = '<option value="none">None (T-Pose)</option>';
+        mobileAnimSelect.innerHTML = '<option value="none">Animation</option>';
 
         const animNames = Object.keys(this.animations);
         if (animNames.length > 0) {
             animControls.style.display = 'block';
+            mobileAnimSelect.style.display = 'block';
             animNames.forEach(name => {
                 const option = document.createElement('option');
                 option.value = name;
                 option.textContent = name.charAt(0).toUpperCase() + name.slice(1);
-                animSelect.appendChild(option);
+                animSelect.appendChild(option.cloneNode(true));
+                mobileAnimSelect.appendChild(option);
             });
         } else {
             animControls.style.display = 'none';
+            mobileAnimSelect.style.display = 'none';
         }
+
+        // Setup mobile button icons
+        document.getElementById('mobile-start-over-btn').style.backgroundImage = `url(./icon_start_over.png)`;
+        document.getElementById('mobile-skeleton-toggle-btn').style.backgroundImage = `url(./icon_skeleton.png)`;
+        document.getElementById('mobile-export-btn').style.backgroundImage = `url(./icon_export.png)`;
     }
 
     async exportRiggedModel() {
@@ -290,8 +325,10 @@ class App {
         document.getElementById('rig-btn').disabled = true;
         document.getElementById('mobile-rig-btn').disabled = true;
         document.getElementById('export-btn').disabled = true;
+        document.getElementById('mobile-export-btn').disabled = true;
         document.querySelector('.progress-container').style.display = 'none';
         document.getElementById('skeleton-toggle').checked = false;
+        document.getElementById('mobile-skeleton-toggle-btn').classList.remove('active');
 
         this.switchView('upload');
     }
