@@ -247,6 +247,54 @@ button.primary-btn:hover:not(:disabled) {
     border-radius: 4px;
 }
 
+/* Custom Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1em;
+    gap: 0.75rem;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch .slider {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    background-color: var(--secondary-color);
+    border-radius: 12px;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.toggle-switch .slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.toggle-switch input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+.toggle-switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+
 /* Mobile responsiveness */
 @media (max-width: 768px) {
     body {
@@ -261,13 +309,13 @@ button.primary-btn:hover:not(:disabled) {
     }
 
     main {
-        overflow: hidden;
+        overflow: visible;
     }
     
     .view, #editor-view {
         /* Ensure views don't try to be 100% of a fixed vh, which causes issues on mobile */
         height: auto;
-        min-height: calc(100vh - 70px); /* Approx header height */
+        min-height: calc(100svh - 60px); /* Approx header height, using svh for better mobile support */
     }
 
     .panel {
@@ -292,10 +340,10 @@ button.primary-btn:hover:not(:disabled) {
     }
 
     #viewer-container {
-        /* Maintain a squarish aspect ratio based on screen width */
-        height: 80vw;
-        min-height: 300px;
-        flex-grow: 0; /* Prevent it from taking over flex space */
+        /* Use a portion of the screen height */
+        height: 50vh;
+        max-height: 400px;
+        flex-shrink: 0;
     }
 
     #editor-panel {
@@ -305,7 +353,6 @@ button.primary-btn:hover:not(:disabled) {
         border-top: 1px solid var(--border-color);
         border-radius: 0;
         flex-grow: 1; /* Allow panel to fill remaining space */
-        min-height: 350px;
     }
 
     /* Preview View on Mobile */
@@ -314,9 +361,9 @@ button.primary-btn:hover:not(:disabled) {
     }
 
     #preview-viewer-container {
-        height: 80vw;
-        min-height: 300px;
-        flex-grow: 0;
+        height: 50vh;
+        max-height: 450px;
+        flex-shrink: 0;
     }
 
     #preview-panel {
@@ -326,12 +373,16 @@ button.primary-btn:hover:not(:disabled) {
         border-top: 1px solid var(--border-color);
         border-radius: 0;
         flex-grow: 1;
-        min-height: auto;
+        padding: 1.5rem;
     }
 
     #marker-list {
-        max-height: 30vh; /* Prevent list from being too tall */
+        max-height: none; /* Allow flexbox to handle height */
         flex-grow: 1;
+    }
+
+    #marker-list li {
+        padding: 1rem; /* Increase tap target size */
     }
     
     .button-group {
@@ -342,7 +393,11 @@ button.primary-btn:hover:not(:disabled) {
     #preview-view .panel {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        text-align: center;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .toggle-switch {
+        padding: 0.5rem 0; /* Extra vertical space for easier tapping */
     }
 }
