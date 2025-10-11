@@ -44,6 +44,7 @@ class App {
             editor: document.getElementById('editor-view'),
             preview: document.getElementById('preview-view'),
         };
+        this.activeMarkerLabel = document.getElementById('active-marker-label');
     }
 
     initEventListeners() {
@@ -129,6 +130,12 @@ class App {
         document.getElementById(`marker-item-${this.activeMarkerId}`).classList.add('active');
         document.getElementById(`marker-icon-${this.activeMarkerId}`).classList.add('active');
         this.editorViewer?.setActiveMarker(markerId);
+
+        const markerDef = MARKER_DEFINITIONS.find(def => def.id === markerId);
+        if (markerDef && this.activeMarkerLabel) {
+            this.activeMarkerLabel.textContent = `Tool: ${markerDef.name}`;
+            this.activeMarkerLabel.style.display = 'block';
+        }
     }
 
     async handleModelUpload(event) {
@@ -292,6 +299,10 @@ class App {
     switchView(viewName) {
         Object.values(this.views).forEach(v => v.classList.remove('active'));
         this.views[viewName].classList.add('active');
+
+        if (this.activeMarkerLabel) {
+            this.activeMarkerLabel.style.display = (viewName === 'editor') ? 'block' : 'none';
+        }
     }
 }
 
