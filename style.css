@@ -282,6 +282,14 @@ button.primary-btn:hover:not(:disabled) {
     transform: translateX(20px);
 }
 
+/* Hide elements based on screen size */
+.mobile-only {
+    display: none;
+}
+.desktop-only {
+    display: flex; /* Default state for desktop */
+}
+
 
 /* Mobile responsiveness */
 @media (max-width: 768px) {
@@ -292,6 +300,14 @@ button.primary-btn:hover:not(:disabled) {
 
     main {
         overflow: hidden;
+    }
+
+    /* Show/hide elements for mobile */
+    .mobile-only {
+        display: flex;
+    }
+    .desktop-only {
+        display: none;
     }
 
     .view,
@@ -337,11 +353,89 @@ button.primary-btn:hover:not(:disabled) {
         border-radius: 0;
         flex-shrink: 0;
         padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        padding-top: 0.5rem;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
     }
 
     #editor-panel h2, #editor-panel p {
-        margin-top: 0;
-        margin-bottom: 0.5rem;
+        display: none; /* Hide text on mobile for compact view */
+    }
+
+    #mobile-marker-controls {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    #marker-icons-container {
+        display: flex;
+        gap: 0.25rem;
+        overflow-x: auto;
+        flex-grow: 1;
+        padding: 0.25rem;
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+
+    #marker-icons-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    .marker-icon {
+        flex: 0 0 44px; /* Don't grow, don't shrink, base size 44px */
+        width: 44px;
+        height: 44px;
+        background-color: var(--secondary-color);
+        border: 2px solid transparent;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        background-size: 70%;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 0;
+    }
+
+    .marker-icon.flip-h {
+        transform: scaleX(-1);
+    }
+    
+    .marker-icon .status-indicator {
+        position: absolute;
+        bottom: 2px;
+        right: 2px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--secondary-hover);
+        border: 1px solid var(--panel-bg);
+    }
+    
+    .marker-icon.placed .status-indicator {
+        background-color: var(--success-color);
+    }
+    
+    .marker-icon.active {
+        border-color: var(--primary-color);
+        background-color: rgba(0, 170, 255, 0.2);
+    }
+
+    #mobile-action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .icon-btn {
+        flex-shrink: 0;
+        width: 50px;
+        height: 50px;
+        font-size: 0; /* Hide text */
+        background-size: 60%;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 
     /* Preview View on Mobile */
@@ -363,8 +457,7 @@ button.primary-btn:hover:not(:disabled) {
     }
 
     #marker-list {
-        max-height: 15vh; /* Limit list height to ensure buttons are visible */
-        flex-grow: 0;
+        display: none; /* Hide desktop list on mobile */
     }
 
     #marker-list li {
